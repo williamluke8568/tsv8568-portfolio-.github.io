@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO & Metadata -->
+    <title>Thunder Strike Vision | Graphic Designer & Logo Design in Yangon, Myanmar</title>
+    <meta name="description" content="Premium Logo Design and Social Media Branding for growing businesses in Yangon. Professional Graphic Design services by William Luke at Thunder Strike Vision.">
+    <meta name="author" content="William Luke">
+    <link rel="canonical" href="https://thunderstrikevision.com/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://thunderstrikevision.com/">
+    <meta property="og:title" content="Professional Branding & Design for Myanmar Businesses | TSV">
+    <meta property="og:description" content="Helping local brands stand out with premium visual identities. Specialized in Logo and Social Media Design in Yangon.">
+    <meta property="og:image" content="https://thunderstrikevision.com/preview.jpg">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Thunder Strike Vision | Design Studio Yangon">
+    <meta name="twitter:description" content="Premium Graphic Design services for Myanmar businesses.">
+    <meta name="twitter:image" content="https://thunderstrikevision.com/preview.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="1000000691.jpg">
+
+    <!-- Stylesheets -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+        
+        :root {
+            --bg-black: #000000;
+            --luxury-zinc: #09090b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-black);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to bottom right, #ffffff 40%, #71717a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Focus states for accessibility */
+        :focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 4px;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--bg-black); }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 10px; }
+
+        /* Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gallery Transitions */
+        .gallery-item {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .gallery-item.hidden-item {
+            opacity: 0;
+            transform: scale(0.95);
+            pointer-events: none;
+            position: absolute;
+        }
+
+        /* Modal Animation */
+        #imageModal {
+            transition: opacity 0.3s ease;
+            display: none;
+        }
+        #imageModal.flex {
+            display: flex;
+        }
+
+        /* Lock scroll */
+        .no-scroll {
+            overflow: hidden !important;
+        }
+
+        #mobileMenu {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <noscript>
+        <div class="fixed top-0 left-0 w-full bg-white text-black p-4 text-center z-[1000] font-bold">
+            JavaScript is required to view the full interactive experience.
+        </div>
+    </noscript>
+
+    <!-- Header Navigation -->
+    <header class="fixed w-full z-[60] bg-black/80 backdrop-blur-lg border-b border-white/5">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center" aria-label="Primary Navigation">
+            <a href="#home" class="flex items-center gap-3 group" aria-label="Thunder Strike Vision Home">
+                <div class="w-10 h-10 rounded-full overflow-hidden border border-white/10">
+                    <img src="1000000691.jpg" class="w-full h-full object-cover" alt="TSV Logo">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-black tracking-widest text-sm">TSV</span>
+                    <span class="text-[7px] tracking-widest text-zinc-500 uppercase">Yangon, Myanmar</span>
+                </div>
+            </a>
+            
+            <div class="hidden md:flex gap-8 text-[9px] uppercase tracking-[0.3em] font-bold">
+                <a href="#home" class="hover:text-zinc-400 transition-colors">Home</a>
+                <a href="#services" class="hover:text-zinc-400 transition-colors">Services</a>
+                <a href="#work" class="hover:text-zinc-400 transition-colors">Portfolio</a>
+                <a href="#contact" class="hover:text-zinc-400 transition-colors">Contact</a>
+            </div>
+
+            <button id="menuOpen" class="md:hidden p-2 text-white" aria-label="Open mobile menu" aria-expanded="false" aria-controls="mobileMenu">
+                <i class="fa-solid fa-bars-staggered text-xl" aria-hidden="true"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="fixed inset-0 z-[70] translate-x-full" aria-hidden="true">
+        <div id="menuOverlay" class="absolute inset-0 bg-black/90 backdrop-blur-sm"></div>
+        <aside class="absolute right-0 top-0 h-full w-[280px] bg-zinc-950 p-10 flex flex-col border-l border-white/10">
+            <button id="menuClose" class="self-end mb-12 text-2xl text-white" aria-label="Close mobile menu">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+            <nav class="flex flex-col gap-8 text-sm uppercase tracking-widest font-bold">
+                <a href="#home" class="mobile-link hover:text-zinc-400">Home</a>
+                <a href="#services" class="mobile-link hover:text-zinc-400">Services</a>
+                <a href="#work" class="mobile-link hover:text-zinc-400">Portfolio</a>
+                <a href="#about" class="mobile-link hover:text-zinc-400">About</a>
+                <a href="#contact" class="mobile-link hover:text-zinc-400">Contact</a>
+            </nav>
+        </aside>
+    </div>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex flex-col justify-center items-center px-6 text-center">
+            <div class="max-w-4xl space-y-8 reveal">
+                <div class="inline-block px-4 py-1.5 border border-white/10 rounded-full bg-white/5 text-[9px] uppercase tracking-[0.3em] font-bold text-zinc-400">
+                    Professional Design Studio • Yangon
+                </div>
+                <h1 class="text-4xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[1.1] gradient-text uppercase">
+                    Professional Branding for Growing Myanmar Businesses
+                </h1>
+                <p class="max-w-xl mx-auto text-zinc-400 text-sm md:text-lg font-light leading-relaxed">
+                    Helping local brands stand out with premium visual identities. Available for both online and in-person consultations.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center pt-6">
+                    <a href="#contact" class="w-full sm:w-auto px-10 py-4 bg-white text-black text-[10px] font-bold uppercase tracking-widest hover:bg-zinc-200 transition-all">
+                        Request a Free Consultation
+                    </a>
+                    <a href="#work" class="w-full sm:w-auto px-10 py-4 border border-white/10 text-[10px] font-bold uppercase tracking-widest hover:bg-white/5 transition-all">
+                        View Portfolio
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-32 px-6 bg-zinc-950/30">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-20 space-y-4 reveal">
+                    <span class="text-[10px] tracking-[0.5em] text-zinc-500 uppercase font-bold">What I Do</span>
+                    <h2 class="text-4xl font-black tracking-tight uppercase">Specialized Design Services</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                    <article class="p-10 space-y-4 border border-white/5 hover:border-white/20 hover:bg-white/[0.02] transition-all">
+                        <i class="fa-solid fa-pen-nib text-2xl text-zinc-400" aria-hidden="true"></i>
+                        <h3 class="text-lg font-bold uppercase">Logo Design</h3>
+                        <p class="text-sm text-zinc-500 leading-relaxed font-light">Custom logos that represent your brand values and attract your target customers in Myanmar.</p>
+                    </article>
+                    <article class="p-10 space-y-4 border border-white/5 hover:border-white/20 hover:bg-white/[0.02] transition-all">
+                        <i class="fa-solid fa-share-nodes text-2xl text-zinc-400" aria-hidden="true"></i>
+                        <h3 class="text-lg font-bold uppercase">Social Media Post Design</h3>
+                        <p class="text-sm text-zinc-500 leading-relaxed font-light">Engaging Facebook and Instagram visuals tailored for the local market trends.</p>
+                    </article>
+                    <article class="p-10 space-y-4 border border-white/5 hover:border-white/20 hover:bg-white/[0.02] transition-all">
+                        <i class="fa-solid fa-box text-2xl text-zinc-400" aria-hidden="true"></i>
+                        <h3 class="text-lg font-bold uppercase">Packaging Design</h3>
+                        <p class="text-sm text-zinc-500 leading-relaxed font-light">Modern product packaging and label designs for local clothing and food brands.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Gallery Section -->
+        <section id="work" class="py-32 px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8 reveal">
+                    <div class="space-y-3">
+                        <span class="text-[10px] tracking-[0.5em] text-zinc-500 uppercase font-bold">Portfolio</span>
+                        <h2 class="text-4xl font-black tracking-tight uppercase">Recent Projects</h2>
+                    </div>
+                    <div id="filter-container" class="flex flex-wrap gap-2 text-[9px] uppercase tracking-widest font-bold">
+                        <button class="filter-btn active px-5 py-2 border border-white/10 bg-white text-black" data-category="all">All</button>
+                        <button class="filter-btn px-5 py-2 border border-white/10 hover:bg-white/5" data-category="social">Social Media</button>
+                        <button class="filter-btn px-5 py-2 border border-white/10 hover:bg-white/5" data-category="branding">Logos</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 min-h-[600px]" id="gallery">
+                    <article class="gallery-item branding reveal" 
+                             data-modal-trigger 
+                             data-src="1000000691.jpg" 
+                             data-title="TSV Identity" 
+                             data-desc="Professional logo guidelines and visual identity system.">
+                        <div class="relative overflow-hidden aspect-[4/5] bg-zinc-900 cursor-pointer group">
+                            <img src="1000000691.jpg" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Professional Logo Identity Design for Myanmar Brand">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="text-[9px] uppercase tracking-[0.3em] font-bold border border-white px-4 py-2">View Project</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="gallery-item social reveal" 
+                             data-modal-trigger 
+                             data-src="1000000688.jpg" 
+                             data-title="Digital Ad Series" 
+                             data-desc="Marketing visuals designed for high conversion on Facebook.">
+                        <div class="relative overflow-hidden aspect-[4/5] bg-zinc-900 cursor-pointer group">
+                            <img src="1000000688.jpg" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Social Media Marketing Design Yangon">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="text-[9px] uppercase tracking-[0.3em] font-bold border border-white px-4 py-2">View Project</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="gallery-item branding reveal" 
+                             data-modal-trigger 
+                             data-src="1000000689.jpg" 
+                             data-title="Abstract Concepts" 
+                             data-desc="Exploration of geometric forms and branding elements.">
+                        <div class="relative overflow-hidden aspect-[4/5] bg-zinc-900 cursor-pointer group">
+                            <img src="1000000689.jpg" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Abstract Graphic Form Design Portfolio">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="text-[9px] uppercase tracking-[0.3em] font-bold border border-white px-4 py-2">View Project</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-32 px-6 bg-zinc-950/20 border-y border-white/5">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-20 reveal">
+                    <span class="text-[10px] tracking-[0.5em] text-zinc-500 uppercase font-bold">Client Success</span>
+                    <h2 class="text-3xl font-black tracking-tight uppercase mt-2">Local Trust</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
+                    <blockquote class="p-10 border border-white/5 bg-zinc-950">
+                        <div class="flex text-yellow-500 text-[10px] mb-4" aria-label="5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="text-zinc-400 font-light italic mb-6">"TSV provided excellent service for our restaurant's new menu and logo. The designs are very professional and modern. Recommended for any business in Yangon."</p>
+                        <cite class="text-[10px] uppercase tracking-widest font-bold not-italic">Restaurant Owner, Yangon</cite>
+                    </blockquote>
+                    <blockquote class="p-10 border border-white/5 bg-zinc-950">
+                        <div class="flex text-yellow-500 text-[10px] mb-4" aria-label="5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="text-zinc-400 font-light italic mb-6">"Our clothing brand's social media engagement increased after using William's designs. He understands our requirements perfectly."</p>
+                        <cite class="text-[10px] uppercase tracking-widest font-bold not-italic">Fashion Designer, Mandalay</cite>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-32 px-6 bg-black">
+            <div class="max-w-7xl mx-auto text-center reveal">
+                <span class="text-[10px] tracking-[0.5em] text-zinc-500 uppercase font-bold mb-6 block">Direct Communication</span>
+                <h2 class="text-4xl md:text-7xl font-black tracking-tighter uppercase mb-12">Start Your Project Today</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                    <a href="tel:+959960778568" class="p-8 border border-white/10 hover:bg-white hover:text-black transition-all group">
+                        <i class="fa-solid fa-phone mb-4 text-xl" aria-hidden="true"></i>
+                        <p class="text-[9px] uppercase tracking-widest block mb-1">Call</p>
+                        <p class="font-bold">+95 9960778568</p>
+                    </a>
+                    <a href="mailto:dh0068502@gmail.com" class="p-8 border border-white/10 hover:bg-white hover:text-black transition-all group">
+                        <i class="fa-solid fa-envelope mb-4 text-xl" aria-hidden="true"></i>
+                        <p class="text-[9px] uppercase tracking-widest block mb-1">Email</p>
+                        <p class="font-bold text-xs truncate">dh0068502@gmail.com</p>
+                    </a>
+                    <a href="https://viber.com" target="_blank" rel="noopener noreferrer" class="p-8 border border-white/10 hover:bg-white hover:text-black transition-all group">
+                        <i class="fa-brands fa-viber mb-4 text-xl" aria-hidden="true"></i>
+                        <p class="text-[9px] uppercase tracking-widest block mb-1">Viber</p>
+                        <p class="font-bold">Message</p>
+                    </a>
+                    <div class="p-8 border border-white/10 bg-zinc-950">
+                        <i class="fa-solid fa-location-dot mb-4 text-xl" aria-hidden="true"></i>
+                        <p class="text-[9px] uppercase tracking-widest block mb-1">Consultation</p>
+                        <p class="font-bold">Yangon, MM</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 px-6 border-t border-white/5 bg-black">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <p class="text-[9px] text-zinc-600 uppercase tracking-widest">© 2025 Thunder Strike Vision. All rights reserved.</p>
+            <div class="flex gap-8">
+                <a href="#" class="text-zinc-400 hover:text-white transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="text-zinc-400 hover:text-white transition-colors" aria-label="Behance"><i class="fa-brands fa-behance"></i></a>
+                <a href="#" class="text-zinc-400 hover:text-white transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
